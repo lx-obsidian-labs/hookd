@@ -1,83 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hookd web application
 
-## Getting Started
+This directory contains the Next.js application within the Hookd repository. Hookd is a prototype; these instructions describe the checked-in implementation and do not certify production readiness.
 
-First, run the development server:
+## Run locally
+
+From the repository root:
 
 ```bash
+cd hooked-project/web
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Database backend (free-tier friendly)
+## Storage configuration
 
-This app now supports two storage backends for profile/auth/session data:
+The application uses a local JSON key-value store by default in development, written to `.data/kv-store.json`. To use PostgreSQL, set `DATABASE_URL` to a `postgres://` or `postgresql://` connection string. The application creates its `app_kv` table when it first connects.
 
-- `file-json` (default): local `.data/kv-store.json`
-- `postgres` (recommended for shared/dev/prod): set `DATABASE_URL`
+Production mode requires a PostgreSQL `DATABASE_URL`; file-based JSON storage is disabled in production. Configure secrets through the deployment environment, not source control:
 
-If `DATABASE_URL` starts with `postgres://` or `postgresql://`, the app will use PostgreSQL automatically.
+- `DATABASE_URL` — PostgreSQL connection string.
+- `ADMIN_DASHBOARD_KEY` — protects admin API operations and the system config check.
+- `FICA_ENCRYPTION_KEY` — encryption key required by the production configuration check.
 
-### Free-tier option
+Do not expose these values as `NEXT_PUBLIC_*` variables. The source includes development-only fallback values; do not rely on them in a deployed environment.
 
-Use a free Postgres provider like Neon or Supabase free tier, then create `.env.local`:
+## Operational routes
+
+- `GET /api/system/database` — reports the active storage backend and store readiness.
+- `GET /api/system/config` — reports whether required production configuration is present; requires the admin key.
+- `POST /api/system/database/migrate` — imports legacy `.data/*.json` stores; requires the admin key.
+
+These are implementation details, not a substitute for deployment access controls or operational review.
+
+## Checks
+
+The package scripts are:
 
 ```bash
-DATABASE_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=require
+npm run lint
+npm run test
+npm run build
 ```
 
-Health check endpoint:
-
-```bash
-GET /api/system/database
-```
-
-It reports backend + profile/auth/rate-limit store readiness.
-
-Admin config check endpoint:
-
-```bash
-GET /api/system/config
-Header: x-admin-key: <ADMIN_DASHBOARD_KEY>
-```
-
-It reports whether required production env vars are set (without exposing secret values).
-
-Production note: file JSON storage is disabled in production. `DATABASE_URL` must be set.
-
-### Migrating legacy local JSON data
-
-If you already used the app before Postgres setup, you can migrate old `.data/*.json` content:
-
-```bash
-POST /api/system/database/migrate
-Header: x-admin-key: <ADMIN_DASHBOARD_KEY>
-```
-
-In local dev, default admin key is `dev-admin-key` when `ADMIN_DASHBOARD_KEY` is not set.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The test script runs the checked-in Node test files through `tsx`. No result is implied by listing the commands.

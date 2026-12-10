@@ -34,6 +34,11 @@ body {
   font-family: var(--font-space-grotesk), "Trebuchet MS", sans-serif;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
 a {
   color: inherit;
 }
@@ -376,5 +381,21 @@ a {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-rise {
+    opacity: 1;
+    transform: none;
   }
 }
