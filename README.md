@@ -8,7 +8,7 @@ This repository contains a nested `hooked-project/` workspace with planning docu
 
 - `hooked-project/planning/` — planning material
 - `hooked-project/skill.md` and related files — agent skill documentation
-- `hooked-project/web/` — Next.js web application, tests and application source
+- `hooked-project/web/` — Next.js web application, tests and application source ([setup and checks](hooked-project/web/README.md))
 
 ## Development
 

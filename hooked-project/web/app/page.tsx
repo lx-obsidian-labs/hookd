@@ -121,7 +121,7 @@ export default function HomePage() {
       <section className="relative z-10 mx-auto mt-8 grid w-full max-w-6xl gap-5 lg:grid-cols-[1.05fr_0.95fr]">
         <article className="mesh-backdrop sexy-frame reveal-rise rounded-3xl p-6 sm:p-8 lg:p-10">
           <p className="neon-pill inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em]">
-            Production-first MVP
+            Product prototype
           </p>
           <h1 className="editorial-title mt-4 text-4xl font-bold leading-tight sm:text-6xl lg:text-7xl">
             Build matches first.
@@ -289,7 +289,7 @@ export default function HomePage() {
       </section>
 
       <section className="relative z-10 mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-white/[0.03] p-6 text-center sm:p-8">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-strong">Launch-ready flow</p>
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-strong">Core product flow</p>
         <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Turn discovery into trusted premium interaction</h2>
         <p className="mx-auto mt-3 max-w-3xl text-base leading-7 text-text-muted sm:text-lg sm:leading-8">
           Start with free engagement, convert high-intent users with clear pricing, and run moderation-aware operations from day one.
