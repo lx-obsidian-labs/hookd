@@ -4,6 +4,15 @@
 
 This repository contains a nested `hooked-project/` workspace with planning documents, skill instructions and a Next.js web application. It is a **prototype**, not a certified production service.
 
+## Documentation
+
+- [Documentation index](docs/DOCS_INDEX.md)
+- [Product specification](docs/PRODUCT_SPEC.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md)
+- [Security and privacy](docs/SECURITY_AND_PRIVACY.md)
+- [Testing and release](docs/TESTING_AND_RELEASE.md)
+
 ## Repository layout
 
 - `hooked-project/planning/` — planning material
